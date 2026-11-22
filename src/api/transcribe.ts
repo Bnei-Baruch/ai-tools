@@ -47,10 +47,12 @@ export async function transcribe(url: string): Promise<SttResult> {
 }
 
 // POST /jobs for a media URL (Hebrew, SRT) -> the queued job; wait for it with waitJob / resumeJob (aiTrns.ts).
-// clip: only that part of the media (the result's times are the media's)
-export async function startTranscribe(url: string, clip?: Clip | null): Promise<Job> {
+// clip: only that part of the media (the result's times are the media's).
+// uid: the kmedia unit of url; if its file has no audio, the server tries the unit's other audio files, then its videos
+export async function startTranscribe(url: string, clip?: Clip | null, uid?: string): Promise<Job> {
   const form = new FormData();
   form.set('url', url);
+  if (uid) form.set('uid', uid);
   form.set('lang', 'he');
   form.set('format', 'srt');
   for (const [k, v] of Object.entries(clipFields(clip))) form.set(k, v);

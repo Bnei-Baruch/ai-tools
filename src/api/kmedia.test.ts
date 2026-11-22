@@ -28,3 +28,14 @@ test('pickFiles: original-language mp3 and the lightest mp4', () => {
   assert.equal(audio?.id, 'he-a');
   assert.equal(video?.id, 'he-nhd');
 });
+
+test('pickFiles: an image listed as audio/mpeg is not the audio', () => {
+  const unit: ContentUnit = {
+    id: 'u', name: 'n', original_language: 'he',
+    files: [
+      { ...file('pic', 'he', 'audio', 'audio/mpeg'), name: 'heb_RAV_Zohar_pic4.jpg' },
+      { ...file('he-a', 'he', 'audio', 'audio/mpeg'), name: 'heb_o_rav_lesson.mp3' },
+    ],
+  };
+  assert.equal(pickFiles(unit).audio?.id, 'he-a');
+});

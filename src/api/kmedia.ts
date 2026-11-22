@@ -62,7 +62,9 @@ const VIDEO_SIZES = ['nHD', 'HD', 'FHD'];
 export function pickFiles(unit: ContentUnit): { audio?: KmediaFile; video?: KmediaFile } {
   const lang = unit.original_language || 'he';
   const own = unit.files.filter((f) => f.language === lang);
-  const audio = own.find((f) => f.type === 'audio' && f.mimetype === 'audio/mpeg');
+  // kmedia lists some images as audio/mpeg (unit 1jRIkhEj: heb_..._pic4.jpg): a file named as audio first
+  const audios = own.filter((f) => f.type === 'audio' && f.mimetype === 'audio/mpeg');
+  const audio = audios.find((f) => /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(f.name)) ?? audios[0];
   const video = own
     .filter((f) => f.type === 'video' && f.mimetype === 'video/mp4')
     .sort((a, b) => VIDEO_SIZES.indexOf(a.video_size ?? '') - VIDEO_SIZES.indexOf(b.video_size ?? ''))[0];

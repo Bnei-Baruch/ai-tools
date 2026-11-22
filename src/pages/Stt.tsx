@@ -214,7 +214,7 @@ export default function Stt() {
       if (jobId) {
         job = await resumeJob(jobId, onJob);
       } else {
-        const created = await startTranscribe(m.audio, m.clip);
+        const created = await startTranscribe(m.audio, m.clip, m.uid);
         if (stale()) return;
         setParams({ src: inputKey(input), job: created.id }, { replace: true });
         job = await waitJob(created, onJob);
